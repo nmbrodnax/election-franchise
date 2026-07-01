@@ -73,7 +73,7 @@ fits <- models %>%
 
 # create table
 estimates <- stargazer(models, align = TRUE, type = "text", out.header = FALSE,
-                       out = 'tables/multistage_lmer_all.tex', 
+                       out = 'tables/multistage_lmer_eac.tex', 
                        title = 'County-Level Hierarchical Linear Model Estimates',
                        dep.var.labels = depvars,
                        covariate.labels = indvars,
