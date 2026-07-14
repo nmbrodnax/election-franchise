@@ -33,22 +33,4 @@ figure2
 ggsave('figure2.pdf', plot = figure2, device = pdf, path = plot_path, 
        width = 7, height = 10)
 
-figure3 <- fits_all %>% 
-  filter(term %in% policies, outcome %in% c('Registration', 'Turnout')) %>% 
-  ggplot(aes(factor(outcome, levels = stages), estimate, 
-             shape = sample, linetype = sample)) + 
-  geom_point(size=2) + 
-  geom_errorbar(aes(ymin = conf.low, ymax = conf.high), width = 0.2) +
-  scale_shape_manual(name = 'Sample', values = c(1, 16)) +
-  scale_linetype_manual(name = 'Sample', values = c("dashed", "solid")) + 
-  geom_hline(yintercept = 0, color = gray(1/2)) + ylim(-0.175, 0.175) +
-  coord_flip() + ylab('Estimate') + xlab('Stage') + theme_bw() +
-  # facet_grid(factor(name, levels = policy_names) ~ .) + 
-  facet_grid(factor(str_wrap(name, width = 15), 
-                    levels = str_wrap(policy_names, width = 15)) ~ .) +
-  theme(strip.text.y = element_text(size = 7), 
-        text = element_text(family = "CM Roman"))
-figure3
-ggsave('figure3.pdf', plot = figure3, device = pdf, path = plot_path)
-
 rm(list = ls())
